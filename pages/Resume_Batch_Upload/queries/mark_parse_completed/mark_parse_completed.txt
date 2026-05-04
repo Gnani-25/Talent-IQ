@@ -1,0 +1,7 @@
+UPDATE resumes
+SET
+    worker_id = NULL,
+    locked_at = NULL,
+    updated_at = NOW(),
+    status = 'completed'
+WHERE id = {{this.params.resume_id}}::uuid;

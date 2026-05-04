@@ -1,0 +1,5 @@
+UPDATE candidates
+SET
+	latest_resume_id = {{this.params.resume_id}}::uuid,
+	updated_at = NOW()
+WHERE id = {{this.params.candidate_id}}::uuid;

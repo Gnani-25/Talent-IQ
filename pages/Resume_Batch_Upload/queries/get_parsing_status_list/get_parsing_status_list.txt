@@ -1,0 +1,10 @@
+SELECT
+	id,
+	resume_name,
+	status,
+	retry_count,
+	last_error,
+	updated_at
+FROM resumes
+WHERE batch_id = {{this.params.batch_id}}::uuid
+ORDER BY created_at ASC;

@@ -1,0 +1,11 @@
+SELECT
+	id,
+	company_name,
+	role_title,
+	start_date,
+	end_date,
+	is_current,
+	description
+FROM experiences
+WHERE resume_id = {{this.params.resume_id}}::uuid
+ORDER BY start_date ASC NULLS FIRST, end_date ASC NULLS LAST;

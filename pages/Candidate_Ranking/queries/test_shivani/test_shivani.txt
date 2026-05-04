@@ -1,0 +1,1 @@
+SELECT * FROM candidate_ranking_view where job_description_id='ccebf150-733b-4e78-a099-63e6dd288ca1';

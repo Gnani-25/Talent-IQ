@@ -1,0 +1,116 @@
+{
+  "animateLoading": true,
+  "borderRadius": "1.5rem",
+  "bottomRow": 17,
+  "boxShadow": "none",
+  "configureMenuItems": {
+    "config": {
+      "id": "config",
+      "isDisabled": false,
+      "isVisible": true,
+      "label": "Menu Item"
+    },
+    "id": "config",
+    "label": "Configure menu items"
+  },
+  "dynamicBindingPathList": [
+    {
+      "key": "menuColor"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "menuItems.menuItemoc32d2s8ry.onClick"
+    },
+    {
+      "key": "menuItems.menuItem3.onClick"
+    },
+    {
+      "key": "menuItems.menuItem2.onClick"
+    },
+    {
+      "key": "menuItems.menuItem1.onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "menuItems.menuItemoc32d2s8ry.onClick"
+    },
+    {
+      "key": "menuItems.menuItem3.onClick"
+    },
+    {
+      "key": "menuItems.menuItem2.onClick"
+    },
+    {
+      "key": "menuItems.menuItem1.onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "sort",
+  "isCompact": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "zd547w24uy",
+  "label": "Sort",
+  "leftColumn": 46,
+  "menuColor": "{{appsmith.theme.colors.backgroundColor}}",
+  "menuItems": {
+    "menuItem1": {
+      "id": "menuItem1",
+      "index": 0,
+      "isDisabled": false,
+      "isVisible": true,
+      "label": "Total Experience Score",
+      "onClick": "{{JS_RankingPage.setSortBy('tes')}}",
+      "widgetId": ""
+    },
+    "menuItem2": {
+      "id": "menuItem2",
+      "index": 1,
+      "isDisabled": false,
+      "isVisible": true,
+      "label": "Total Projects Score",
+      "onClick": "{{JS_RankingPage.setSortBy('tps')}}",
+      "widgetId": ""
+    },
+    "menuItem3": {
+      "id": "menuItem3",
+      "index": 2,
+      "isDisabled": false,
+      "isVisible": true,
+      "label": "Total Skills Score",
+      "onClick": "{{JS_RankingPage.setSortBy('tss')}}",
+      "widgetId": ""
+    },
+    "menuItemoc32d2s8ry": {
+      "id": "menuItemoc32d2s8ry",
+      "index": 3,
+      "isDisabled": false,
+      "isVisible": true,
+      "label": "Total Score",
+      "onClick": "{{JS_RankingPage.setSortBy('final_score')}}",
+      "widgetId": "g0eolc9ke3"
+    }
+  },
+  "menuItemsSource": "STATIC",
+  "menuVariant": "PRIMARY",
+  "mobileBottomRow": 9,
+  "mobileLeftColumn": 34,
+  "mobileRightColumn": 50,
+  "mobileTopRow": 5,
+  "needsErrorInfo": false,
+  "parentColumnSpace": 5.0126953125,
+  "parentId": "9e075r17r0",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "renderMode": "CANVAS",
+  "rightColumn": 54,
+  "sourceData": [],
+  "topRow": 13,
+  "type": "MENU_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "oqnggw5ius",
+  "widgetName": "btn_Sort"
+}

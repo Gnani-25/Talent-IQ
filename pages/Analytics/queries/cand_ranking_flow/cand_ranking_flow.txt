@@ -1,0 +1,7 @@
+SELECT 
+  ROUND(final_score * 100) AS x,
+  COUNT(*) AS y
+FROM candidate_ranking_view
+WHERE job_description_id = '{{Select1.selectedOptionValue}}'
+GROUP BY x
+ORDER BY x;

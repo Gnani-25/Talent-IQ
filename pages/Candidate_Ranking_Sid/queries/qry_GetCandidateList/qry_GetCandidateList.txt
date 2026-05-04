@@ -1,0 +1,21 @@
+SELECT
+  crv.match_id,
+  crv.candidate_id,
+  crv.resume_id,
+  crv.name,
+  crv.email,
+  crv.contact_number,
+  ROUND(crv.final_score::numeric, 1)            AS final_score,
+  ROUND(crv.tes::numeric, 1)                    AS tes,
+  ROUND(crv.tps::numeric, 1)                    AS tps,
+  ROUND(crv.tss::numeric, 1)                    AS tss,
+  crv.rank,
+  ROUND(crv.total_experience_years::numeric, 1) AS total_experience_years,
+  crv.mandatory_skills_matched,
+  crv.good_to_have_skills_matched,
+  crv.project_count
+FROM candidate_ranking_view crv
+JOIN job_descriptions jd ON jd.id = crv.job_description_id
+WHERE crv.job_description_id::TEXT = '{{ddl_JDSelect.selectedOptionValue}}'
+  AND jd.user_id::TEXT               = '{{appsmith.store.userId}}'
+ORDER BY crv.final_score DESC;

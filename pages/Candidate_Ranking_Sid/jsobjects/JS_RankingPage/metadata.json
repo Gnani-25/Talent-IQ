@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "69f4baa71e540972045f8485_35da9f09-45e1-4209-8b32-ec12634f4814",
+  "id": "Candidate_Ranking_Sid_JS_RankingPage",
+  "unpublishedCollection": {
+    "name": "JS_RankingPage",
+    "pageId": "Candidate_Ranking_Sid",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "AUTO_UNLOCK_DAYS",
+        "value": "30"
+      }
+    ]
+  }
+}

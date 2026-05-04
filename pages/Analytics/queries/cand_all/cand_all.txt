@@ -1,0 +1,11 @@
+SELECT 
+  name,
+
+  ROUND(LEAST(100, tss * 100 + 15), 1) AS skill,
+  ROUND(LEAST(100, tes * 100 + 15), 1) AS experience,
+  ROUND(LEAST(100, tps * 100 + 15), 1) AS project,
+  ROUND(LEAST(100, final_score * 100 + 15), 1) AS final
+
+FROM candidate_ranking_view
+WHERE job_description_id = {{Select1.selectedOptionValue}}
+ORDER BY final_score DESC;

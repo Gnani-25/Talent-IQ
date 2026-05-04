@@ -1,0 +1,25 @@
+INSERT INTO scores (
+	match_id,
+	type,
+	type_id,
+	score,
+	comments
+)
+SELECT
+	rec.match_id,
+	rec.type,
+	rec.type_id,
+	rec.score,
+	rec.comments
+FROM jsonb_to_recordset(
+	COALESCE(
+		{{this.params.data}}::jsonb,
+		'[]'::jsonb
+	)
+) AS rec(
+	match_id uuid,
+	type text,
+	type_id uuid,
+	score numeric,
+	comments text
+);

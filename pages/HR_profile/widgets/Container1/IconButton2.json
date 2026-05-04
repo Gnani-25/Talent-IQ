@@ -1,0 +1,39 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 23,
+  "boxShadow": "none",
+  "buttonColor": "#71717a",
+  "buttonVariant": "TERTIARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "iconName": "briefcase",
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "8z210i6py8",
+  "leftColumn": 17,
+  "minWidth": 50,
+  "mobileBottomRow": 17,
+  "mobileLeftColumn": 22,
+  "mobileRightColumn": 26,
+  "mobileTopRow": 13,
+  "needsErrorInfo": false,
+  "originalBottomRow": 21,
+  "originalTopRow": 17,
+  "parentColumnSpace": 13.140625,
+  "parentId": "t64btxgtt4",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 21,
+  "topRow": 19,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "ymcijvm5k3",
+  "widgetName": "IconButton2"
+}

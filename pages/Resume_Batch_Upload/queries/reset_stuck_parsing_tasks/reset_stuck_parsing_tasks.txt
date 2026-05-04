@@ -1,0 +1,13 @@
+UPDATE resumes
+SET
+	status = 'pending',
+	worker_id = NULL,
+	locked_at = NULL,
+	updated_at = NOW()
+WHERE status = 'parsing'
+  AND locked_at < NOW() - INTERVAL '10 minutes'
+  AND COALESCE(retry_count, 0) < 1
+  AND (
+	NULLIF('{{ this.params.batch_id || "" }}', '') IS NULL
+	OR batch_id = NULLIF('{{ this.params.batch_id || "" }}', '')::uuid
+  );

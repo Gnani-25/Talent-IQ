@@ -1,0 +1,19 @@
+INSERT INTO users (
+  name,
+  email,
+  password,
+  company_name,
+  contact_number,
+  role
+)
+VALUES (
+  {{this.params.name}},
+  {{this.params.email}},
+  crypt({{this.params.password}}, gen_salt('bf')),
+  {{this.params.company_name}},
+  {{this.params.contact_number}},
+  {{this.params.role}}
+)
+ON CONFLICT (email)
+DO NOTHING
+RETURNING id, name, email, role;

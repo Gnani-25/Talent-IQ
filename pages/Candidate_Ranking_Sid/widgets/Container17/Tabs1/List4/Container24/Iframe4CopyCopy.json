@@ -1,0 +1,45 @@
+{
+  "animateLoading": true,
+  "borderColor": "#ffffff",
+  "borderOpacity": 100,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderWidth": 1,
+  "bottomRow": 6,
+  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "srcDoc"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicTriggerPathList": [],
+  "flexVerticalAlignment": "start",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "o9h6hg7qvx",
+  "leftColumn": 46,
+  "mobileBottomRow": 241,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 24,
+  "mobileTopRow": 209,
+  "needsErrorInfo": false,
+  "parentColumnSpace": 17.9375,
+  "parentId": "9bwgr5frnb",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 61,
+  "source": "",
+  "srcDoc": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    body {\n      margin: 0;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      height: 100vh;\n      background: transparent;\n      font-family: Arial, sans-serif;\n    }\n\n    .score-badge {\n      padding: 8px 14px;\n      border-radius: 999px;\n      font-weight: 600;\n      font-size: 14px;\n      color: #fff;\n      min-width: 60px;\n      text-align: center;\n      transition: all 0.25s ease;\n    }\n\n    /* Score colors */\n    .high {\n      background: #22c55e; /* green */\n    }\n\n    .medium {\n      background: #f59e0b; /* orange */\n    }\n\n    .low {\n      background: #ef4444; /* red */\n    }\n\n    /* Hover effect */\n    .score-badge:hover {\n      transform: scale(1.08);\n      box-shadow: 0 4px 10px rgba(0,0,0,0.15);\n    }\n\n    /* Smooth fade-in */\n    .fade-in {\n      opacity: 0;\n      transform: translateY(6px);\n      animation: fadeIn 0.4s ease forwards;\n    }\n\n    @keyframes fadeIn {\n      to {\n        opacity: 1;\n        transform: translateY(0);\n      }\n    }\n  </style>\n</head>\n\n<body>\n  <div id=\"badge\" class=\"score-badge fade-in\"></div>\n\n  <script>\n    const params = new URLSearchParams(window.location.search);\n    const rawScore = parseFloat({{currentItem.score}}) || 0;\n\n    // Convert decimal ��� percentage\n    const percentage = Math.round(rawScore);\n\n    const badge = document.getElementById(\"badge\");\n    badge.innerText = percentage + \"%\";\n\n    // Apply color logic\n    if (percentage >= 70) {\n      badge.classList.add(\"high\");\n    } else if (percentage >= 40) {\n      badge.classList.add(\"medium\");\n    } else {\n      badge.classList.add(\"low\");\n    }\n  </script>\n</body>\n</html>",
+  "topRow": 0,
+  "type": "IFRAME_WIDGET",
+  "version": 1,
+  "widgetId": "knt9ieayeg",
+  "widgetName": "Iframe4CopyCopy"
+}

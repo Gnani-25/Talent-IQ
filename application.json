@@ -1,0 +1,106 @@
+{
+  "appIsExample": false,
+  "appLayout": {
+    "type": "DESKTOP"
+  },
+  "applicationDetail": {
+    "appPositioning": {
+      "type": "FIXED"
+    },
+    "navigationSetting": {},
+    "themeSetting": {
+      "appMaxWidth": "LARGE",
+      "density": 1.0,
+      "sizing": 1.0
+    }
+  },
+  "applicationVersion": 2,
+  "collapseInvisibleWidgets": true,
+  "color": "#9DD690",
+  "evaluationVersion": 2,
+  "icon": "dog",
+  "pages": [
+    {
+      "id": "Landing_Page",
+      "isDefault": true
+    },
+    {
+      "id": "Login_Page",
+      "isDefault": false
+    },
+    {
+      "id": "DashBoard",
+      "isDefault": false
+    },
+    {
+      "id": "Candidates_Profiles",
+      "isDefault": false
+    },
+    {
+      "id": "Job_Descriptions",
+      "isDefault": false
+    },
+    {
+      "id": "SignUp_Page",
+      "isDefault": false
+    },
+    {
+      "id": "Ranking_Assistant",
+      "isDefault": false
+    },
+    {
+      "id": "Candidate_Ranking",
+      "isDefault": false
+    },
+    {
+      "id": "Analytics",
+      "isDefault": false
+    },
+    {
+      "id": "Evaluation_Page",
+      "isDefault": false
+    },
+    {
+      "id": "HR_profile",
+      "isDefault": false
+    },
+    {
+      "id": "Resume_Batch_Upload",
+      "isDefault": false
+    },
+    {
+      "id": "Testing",
+      "isDefault": false
+    },
+    {
+      "id": "Candidate_Ranking_Sid",
+      "isDefault": false
+    },
+    {
+      "id": "Job_Descriptions_Menu",
+      "isDefault": false
+    },
+    {
+      "id": "Batch_Descriptions",
+      "isDefault": false
+    },
+    {
+      "id": "TestNik",
+      "isDefault": false
+    }
+  ],
+  "unpublishedAppLayout": {
+    "type": "DESKTOP"
+  },
+  "unpublishedApplicationDetail": {
+    "appPositioning": {
+      "type": "FIXED"
+    },
+    "navigationSetting": {},
+    "themeSetting": {
+      "appMaxWidth": "LARGE",
+      "density": 1.0,
+      "sizing": 1.0
+    }
+  }
+}

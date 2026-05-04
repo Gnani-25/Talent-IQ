@@ -1,0 +1,35 @@
+DELETE FROM educations
+WHERE resume_id = {{this.params.resume_id}}::uuid;
+
+INSERT INTO educations (
+	resume_id,
+	institution_name,
+	degree,
+	field_of_study,
+	start_date,
+	end_date,
+	grade
+)
+SELECT
+	{{this.params.resume_id}},
+	edu->>'institution_name',
+	edu->>'degree',
+	NULLIF(edu->>'field_of_study', ''),
+	CASE
+		WHEN edu->>'start_date' IN ('', 'null') THEN NULL
+		ELSE (edu->>'start_date')::date
+	END,
+	CASE
+		WHEN edu->>'end_date' IN ('', 'null') THEN NULL
+		ELSE (edu->>'end_date')::date
+	END,
+	CASE
+		WHEN edu->>'grade' IN ('', 'null') THEN NULL
+		ELSE (edu->>'grade')::numeric
+	END
+FROM jsonb_array_elements(
+	COALESCE(
+		{{this.params.data}}::jsonb,
+		'[]'::jsonb
+	)
+) AS edu

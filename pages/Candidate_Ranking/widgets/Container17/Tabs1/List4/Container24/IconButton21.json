@@ -1,0 +1,38 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 47,
+  "boxShadow": "none",
+  "buttonColor": "#be185d",
+  "buttonVariant": "TERTIARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicTriggerPathList": [],
+  "iconName": "git-branch",
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "dpxzkddma1",
+  "leftColumn": 54,
+  "minWidth": 50,
+  "mobileBottomRow": 16,
+  "mobileLeftColumn": 60,
+  "mobileRightColumn": 64,
+  "mobileTopRow": 12,
+  "needsErrorInfo": false,
+  "parentColumnSpace": 7.59375,
+  "parentId": "9bwgr5frnb",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 58,
+  "topRow": 43,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "ij5c5srelf",
+  "widgetName": "IconButton21"
+}

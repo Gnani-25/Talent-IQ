@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "69f4baa71e540972045f8485_fb457670-ef67-48f7-a751-08bc2621e413",
+  "id": "HR_profile_user_profile",
+  "unpublishedCollection": {
+    "name": "user_profile",
+    "pageId": "HR_profile",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

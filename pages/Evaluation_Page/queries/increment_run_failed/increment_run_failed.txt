@@ -1,0 +1,4 @@
+UPDATE evaluation_runs
+SET
+	failed_tasks = failed_tasks + 1
+WHERE id = {{this.params.run_id}}::uuid;

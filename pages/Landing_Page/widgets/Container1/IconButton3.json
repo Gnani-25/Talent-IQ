@@ -1,0 +1,42 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 32,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "TERTIARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "iconName": "lightbulb",
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "xvz1wxpojj",
+  "leftColumn": 17,
+  "minWidth": 50,
+  "mobileBottomRow": 29,
+  "mobileLeftColumn": 17,
+  "mobileRightColumn": 21,
+  "mobileTopRow": 25,
+  "needsErrorInfo": false,
+  "originalBottomRow": 32,
+  "originalTopRow": 28,
+  "parentColumnSpace": 17.625,
+  "parentId": "eu7ze3dd6e",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 19,
+  "topRow": 28,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "n5g1nr0zs7",
+  "widgetName": "IconButton3"
+}

@@ -1,0 +1,3 @@
+UPDATE resume_files
+SET raw_text = {{this.params.raw_text}}
+WHERE id = {{this.params.file_id}}::uuid;

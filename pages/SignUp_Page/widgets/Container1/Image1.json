@@ -1,0 +1,41 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 39,
+  "boxShadow": "none",
+  "defaultImage": "https://images.openai.com/static-rsc-4/7U5bu5iPtVw_ELwTOF70NII_zPdiCfOSxPUWwZP334ff64nYYjmCZo-UKZfmGtpyNFcXcBNql1UvrEvsNpPi6148S_-qyk-liwCG4tti3pal8v65p5iUwEgWlBx_O5qh_8fa2dIm00_cUegSqv3h3sz09y2ZFLUHg_EkCZzkjg-RlN11iKsgY1O3UFPHRwKR?purpose=inline",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "enableDownload": false,
+  "enableRotation": false,
+  "flexVerticalAlignment": "start",
+  "image": "",
+  "imageShape": "RECTANGLE",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "mmmf6l22cw",
+  "leftColumn": 8,
+  "maxZoomLevel": 1,
+  "mobileBottomRow": 44,
+  "mobileLeftColumn": 25,
+  "mobileRightColumn": 37,
+  "mobileTopRow": 32,
+  "needsErrorInfo": false,
+  "objectFit": "cover",
+  "originalBottomRow": 39,
+  "originalTopRow": 21,
+  "parentColumnSpace": 5.5732421875,
+  "parentId": "pwr66balij",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "rightColumn": 56,
+  "topRow": 18,
+  "type": "IMAGE_WIDGET",
+  "version": 1,
+  "widgetId": "0351mpntdq",
+  "widgetName": "Image1"
+}

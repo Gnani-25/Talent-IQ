@@ -1,0 +1,29 @@
+WITH ranked AS (
+	SELECT
+		id,
+		ROW_NUMBER() OVER (
+			PARTITION BY job_description_id
+			ORDER BY final_score DESC NULLS LAST, computed_at ASC
+		) AS rank
+	FROM candidate_job_matches
+	WHERE job_description_id = {{this.params.job_description_id}}::uuid
+	  AND status = 'completed'
+	  AND final_score IS NOT NULL
+	  AND resume_id IN (
+		SELECT id
+		FROM resumes
+		WHERE COALESCE(dedup_locked, FALSE) = FALSE
+	  )
+),
+ranked_all AS (
+	SELECT
+		cjm.id,
+		ranked.rank
+	FROM candidate_job_matches cjm
+	LEFT JOIN ranked ON ranked.id = cjm.id
+	WHERE cjm.job_description_id = {{this.params.job_description_id}}::uuid
+)
+UPDATE candidate_job_matches cjm
+SET rank = ranked_all.rank
+FROM ranked_all
+WHERE cjm.id = ranked_all.id;

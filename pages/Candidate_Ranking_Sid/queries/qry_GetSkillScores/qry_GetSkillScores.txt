@@ -1,0 +1,9 @@
+SELECT
+  sk.skill_name,
+  ROUND(sc.score::numeric, 1) AS score,
+  sc.comments
+FROM scores sc
+JOIN skills sk ON sk.id = sc.type_id
+WHERE sc.match_id::TEXT = '{{appsmith.store.selectedCandidate.match_id}}'
+  AND sc.type = 'skill'
+ORDER BY sc.score DESC;

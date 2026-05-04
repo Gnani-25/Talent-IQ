@@ -1,0 +1,18 @@
+DELETE FROM achievements
+WHERE resume_id = {{this.params.resume_id}}::uuid;
+
+INSERT INTO achievements (
+	resume_id,
+	title,
+	description
+)
+SELECT
+	{{this.params.resume_id}},
+	NULLIF(ach->>'title', ''),
+	NULLIF(ach->>'description', '')
+FROM jsonb_array_elements(
+	COALESCE(
+		{{this.params.data}}::jsonb,
+		'[]'::jsonb
+	)
+) AS ach;

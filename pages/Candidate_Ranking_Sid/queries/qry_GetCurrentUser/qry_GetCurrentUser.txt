@@ -1,0 +1,3 @@
+SELECT id, name, email, role, company_name
+FROM users
+WHERE id::TEXT = '{{appsmith.store.userId}}';

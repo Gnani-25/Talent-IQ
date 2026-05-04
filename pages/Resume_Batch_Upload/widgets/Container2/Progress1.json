@@ -1,0 +1,42 @@
+{
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 11,
+  "counterClosewise": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "progress"
+    }
+  ],
+  "dynamicPropertyPathList": [],
+  "dynamicTriggerPathList": [],
+  "fillColor": "#a855f7",
+  "isCanvas": false,
+  "isIndeterminate": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "imvafoyepc",
+  "leftColumn": 5,
+  "mobileBottomRow": 9,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 17,
+  "mobileTopRow": 5,
+  "needsErrorInfo": false,
+  "parentColumnSpace": 15.166015625,
+  "parentId": "jyfcmtkz2g",
+  "parentRowSpace": 10,
+  "progress": "{{appsmith.store.parsingProgress?.parsed_files * 100/ appsmith.store.parsingProgress?.total_files || 0}}",
+  "progressType": "linear",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 64,
+  "showResult": false,
+  "steps": 1,
+  "topRow": 4,
+  "type": "PROGRESS_WIDGET",
+  "version": 1,
+  "widgetId": "nnzmwgszst",
+  "widgetName": "Progress1"
+}

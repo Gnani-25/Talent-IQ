@@ -1,0 +1,9 @@
+INSERT INTO candidate_job_matches (
+	resume_id,
+	job_description_id
+)
+VALUES (
+	{{this.params.resume_id}}::uuid,
+	{{this.params.jd_id}}::uuid
+)
+RETURNING *;

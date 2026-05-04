@@ -1,0 +1,9 @@
+SELECT
+	id,
+	candidate_id,
+	job_description_id,
+	user_id,
+	locked_at
+FROM candidate_locks
+WHERE candidate_id = {{this.params.candidate_id}}::uuid
+LIMIT 1;

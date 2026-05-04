@@ -1,0 +1,52 @@
+{
+  "animateLoading": true,
+  "borderRadius": "1.5rem",
+  "bottomRow": 20,
+  "boxShadow": "none",
+  "buttonColor": "#7e22ce",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "send-message",
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "jo0b2g5yxh",
+  "leftColumn": 24,
+  "minWidth": 120,
+  "mobileBottomRow": 17,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 16,
+  "mobileTopRow": 13,
+  "needsErrorInfo": false,
+  "onClick": "{{parsing_entry_flow.start({\n\tfiles: FilePicker.files,\n\tuserId: appsmith.store.userId || '84fec47e-b6c0-4ef1-b45f-d06398fd962c',\n\tbatchName: BatchNameInput.text,\n\tbatchDescription: BatchDescriptionInput.text\n});}}",
+  "originalBottomRow": 98,
+  "originalTopRow": 94,
+  "parentColumnSpace": 13.4208984375,
+  "parentId": "zwdctlwsyc",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 40,
+  "text": "Submit",
+  "topRow": 16,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "c0fxrwpfj7",
+  "widgetName": "Button1"
+}

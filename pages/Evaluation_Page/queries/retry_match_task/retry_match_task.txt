@@ -1,0 +1,8 @@
+UPDATE candidate_job_matches
+SET
+	status = 'pending',
+	retry_count = COALESCE(retry_count, 0) + 1,
+	last_error = {{this.params.error}},
+	worker_id = NULL,
+	locked_at = NULL
+WHERE id = {{this.params.match_id}}::uuid;

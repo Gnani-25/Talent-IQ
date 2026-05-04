@@ -1,0 +1,1 @@
+SELECT id AS code, role_title AS name FROM job_descriptions;

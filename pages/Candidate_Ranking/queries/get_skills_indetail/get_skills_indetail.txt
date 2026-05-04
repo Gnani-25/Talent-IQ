@@ -1,0 +1,12 @@
+SELECT 
+  s.id,
+  s.skill_name,
+  s.resume_id,
+  sc.score,
+  sc.comments,
+  sc.created_at
+FROM skills s
+INNER JOIN scores sc 
+  ON sc.type_id = s.id 
+  AND sc.type = 'skill'
+WHERE s.resume_id = {{appsmith.store.selectedResume}};

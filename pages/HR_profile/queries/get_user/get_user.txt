@@ -1,0 +1,11 @@
+SELECT 
+  id,
+  name,
+  email,
+  company_name,
+  contact_number,
+  role,
+  created_at,
+  updated_at
+FROM users
+WHERE id = {{this.params.userId}}::uuid;

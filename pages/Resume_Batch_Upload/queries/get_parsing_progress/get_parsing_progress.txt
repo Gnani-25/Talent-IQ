@@ -1,0 +1,6 @@
+SELECT
+	total_files,
+	parsed_files,
+	failed_files
+FROM batches
+WHERE id = {{this.params.batch_id}}::uuid;

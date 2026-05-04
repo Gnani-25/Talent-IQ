@@ -1,0 +1,24 @@
+WITH target AS (
+    SELECT
+        r.candidate_id
+    FROM resumes r
+    WHERE r.id = 'ec29656c-44b6-4dd5-80cc-88ba1a354fd0'::uuid
+    LIMIT 1
+)
+INSERT INTO candidate_locks (
+    candidate_id,
+    job_description_id,
+    user_id,
+    locked_at
+)
+SELECT
+    target.candidate_id,
+    '2f62b1cd-e2fc-434c-b082-f122f1206512'::uuid,
+    '84fec47e-b6c0-4ef1-b45f-d06398fd962c'::uuid,
+    NOW()
+FROM target
+ON CONFLICT (candidate_id)
+DO UPDATE SET
+    job_description_id = EXCLUDED.job_description_id,
+    user_id = EXCLUDED.user_id,
+    locked_at = NOW();

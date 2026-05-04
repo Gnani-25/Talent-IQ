@@ -1,0 +1,23 @@
+WITH jd_total AS (
+  SELECT COUNT(*) AS total_skills
+  FROM jd_skills
+  WHERE job_description_id = {{Select1.selectedOptionValue}}
+),
+candidate_coverage AS (
+  SELECT 
+    c.candidate_id,
+    (c.mandatory_skills_matched + c.good_to_have_skills_matched) * 1.0 
+    / jt.total_skills AS coverage_ratio
+  FROM candidate_ranking_view c
+  CROSS JOIN jd_total jt
+  WHERE c.job_description_id = {{Select1.selectedOptionValue}}
+)
+SELECT 
+  CASE 
+    WHEN coverage_ratio >= 0.7 THEN 'High Match'
+    WHEN coverage_ratio >= 0.4 THEN 'Medium Match'
+    ELSE 'Low Match'
+  END AS x,
+  COUNT(*) AS y
+FROM candidate_coverage
+GROUP BY x;

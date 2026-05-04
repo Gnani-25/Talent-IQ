@@ -1,0 +1,8 @@
+UPDATE resumes
+SET
+	status = 'failed',
+	last_error = {{this.params.error}},
+	worker_id = NULL,
+	locked_at = NULL,
+	updated_at = NOW()
+WHERE id = {{this.params.resume_id}}::uuid;

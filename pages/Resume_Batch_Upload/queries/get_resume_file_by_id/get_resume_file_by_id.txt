@@ -1,0 +1,9 @@
+SELECT
+	id,
+	file_name,
+	file_type,
+	file_data,
+	raw_text
+FROM resume_files
+WHERE id = {{this.params.file_id}}::uuid
+LIMIT 1;

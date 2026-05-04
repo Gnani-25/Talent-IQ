@@ -1,0 +1,46 @@
+{
+  "animateLoading": true,
+  "borderOpacity": 100,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderWidth": 1,
+  "bottomRow": 30,
+  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "srcDoc"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "flexVerticalAlignment": "start",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "4px5ishuvc",
+  "leftColumn": 1,
+  "mobileBottomRow": 133,
+  "mobileLeftColumn": 29,
+  "mobileRightColumn": 53,
+  "mobileTopRow": 101,
+  "needsErrorInfo": false,
+  "originalBottomRow": 29,
+  "originalTopRow": 5,
+  "parentColumnSpace": 17.9375,
+  "parentId": "uzslnlobio",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 61,
+  "source": "",
+  "srcDoc": "<div style=\"display:flex; flex-wrap:wrap; gap:10px;\">\n  {{\n    (appsmith.store.selectedCandidate.skills || []).map(skill => `\n      <span style=\"\n        background: linear-gradient(135deg, #E3F2FD, #BBDEFB);\n        color: #0D47A1;\n        padding: 6px 12px;\n        border-radius: 20px;\n        font-size: 12px;\n        font-weight: 500;\n        box-shadow: 0 2px 4px rgba(0,0,0,0.1);\n      \">\n        ${skill}\n      </span>\n    `).join(\"\")\n  }}\n</div>",
+  "title": "",
+  "topRow": 6,
+  "type": "IFRAME_WIDGET",
+  "version": 1,
+  "widgetId": "j6nlaqtz1s",
+  "widgetName": "Iframe1"
+}

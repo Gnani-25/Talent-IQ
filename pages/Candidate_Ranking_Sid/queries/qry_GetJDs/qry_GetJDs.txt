@@ -1,0 +1,4 @@
+SELECT id, role_title
+FROM job_descriptions
+WHERE user_id = '{{appsmith.store.userId}}'
+ORDER BY created_at DESC;

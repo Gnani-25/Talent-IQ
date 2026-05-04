@@ -1,0 +1,9 @@
+UPDATE users
+SET
+  name = {{this.params.name}},
+  company_name = {{this.params.company}},
+  contact_number = {{this.params.contact}},
+  role = {{this.params.role}},
+  updated_at = now()
+WHERE id = {{this.params.userId}}::uuid
+RETURNING id, name, email, company_name, contact_number, role, updated_at;

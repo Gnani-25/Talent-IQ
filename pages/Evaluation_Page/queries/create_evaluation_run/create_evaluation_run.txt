@@ -1,0 +1,13 @@
+INSERT INTO evaluation_runs (
+	user_id,
+	job_description_id,
+	run_name,
+	total_tasks
+)
+VALUES (
+	{{this.params.user_id}}::uuid,
+	{{this.params.job_description_id}}::uuid,
+	{{this.params.run_name}},
+	{{ this.params.total_tasks || 0 }}
+)
+RETURNING id;

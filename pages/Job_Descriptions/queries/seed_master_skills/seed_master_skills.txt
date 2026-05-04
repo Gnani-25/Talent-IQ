@@ -1,0 +1,5 @@
+INSERT INTO master_skills (skill_name)
+SELECT DISTINCT LOWER(TRIM(s.name))
+FROM jsonb_to_recordset({{this.params.skills}}::jsonb)
+AS s(name TEXT)
+ON CONFLICT (skill_name) DO NOTHING;

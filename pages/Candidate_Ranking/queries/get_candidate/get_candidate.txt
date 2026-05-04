@@ -1,0 +1,4 @@
+SELECT *
+FROM candidate_ranking_view
+WHERE match_id = {{appsmith.store.selectedMatch}}
+LIMIT 1;

@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "69f4baa71e540972045f8485_c2344d53-1925-4041-91fb-ab511f610d91",
+  "id": "HR_profile_RoleConfig",
+  "unpublishedCollection": {
+    "name": "RoleConfig",
+    "pageId": "HR_profile",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "roles",
+        "value": "[{\n  name: \"Staffing Agent\",\n  code: \"staffing_agent\"\n}, {\n  name: \"Recruiter / HR\",\n  code: \"recruiter_hr\"\n}]"
+      }
+    ]
+  }
+}

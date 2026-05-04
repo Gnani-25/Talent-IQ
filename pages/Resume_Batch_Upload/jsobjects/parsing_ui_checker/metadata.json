@@ -1,0 +1,20 @@
+{
+  "gitSyncId": "69f4baa71e540972045f8485_c9a1c129-6a7d-4f63-b965-3f93e9c52849",
+  "id": "Resume_Batch_Upload_parsing_ui_checker",
+  "unpublishedCollection": {
+    "name": "parsing_ui_checker",
+    "pageId": "Resume_Batch_Upload",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "intervalId",
+        "value": "null"
+      },
+      {
+        "name": "isRunning",
+        "value": "false"
+      }
+    ]
+  }
+}

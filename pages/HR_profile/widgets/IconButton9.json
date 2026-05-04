@@ -1,0 +1,37 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 131,
+  "boxShadow": "none",
+  "buttonColor": "#71717a",
+  "buttonVariant": "TERTIARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "iconName": "lock",
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "8z210i6py8",
+  "leftColumn": 17,
+  "minWidth": 50,
+  "mobileBottomRow": 138,
+  "mobileLeftColumn": 17,
+  "mobileRightColumn": 21,
+  "mobileTopRow": 134,
+  "needsErrorInfo": false,
+  "parentColumnSpace": 17.9375,
+  "parentId": "0",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 19,
+  "topRow": 127,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "2gg09rsdj7",
+  "widgetName": "IconButton9"
+}

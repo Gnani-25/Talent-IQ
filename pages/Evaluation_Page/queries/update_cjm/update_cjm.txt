@@ -1,0 +1,9 @@
+UPDATE candidate_job_matches
+SET
+	final_score = {{this.params.final_score}},
+	tes = {{this.params.tes}},
+	tps = {{this.params.tps}},
+	tss = {{this.params.tss}},
+	status = {{this.params.status}},
+	computed_at = NOW()
+WHERE id = {{this.params.match_id}}::uuid;

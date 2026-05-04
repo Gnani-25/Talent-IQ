@@ -1,0 +1,48 @@
+CREATE MATERIALIZED VIEW candidate_full_profile_mv AS
+SELECT
+  cjm.id AS match_id,
+  cjm.candidate_id,
+  cjm.job_description_id,
+
+  cjm.rank,
+  cjm.final_score,
+  cjm.tes,
+  cjm.tps,
+  cjm.tss,
+  cjm.fit_tag,
+
+  c.name,
+  c.email,
+
+  -- Aggregates
+  crv.project_count,
+  crv.total_experience_years,
+  crv.mandatory_skills_matched,
+  crv.good_to_have_skills_matched,
+
+  -- Core: All evaluation in one JSON
+  json_agg(
+    json_build_object(
+      'type', s.type,
+      'score', s.score,
+      'comment', s.comments
+    )
+  ) FILTER (WHERE s.id IS NOT NULL) AS evaluations
+
+FROM candidate_job_matches cjm
+
+JOIN candidates c ON c.id = cjm.candidate_id
+
+LEFT JOIN candidate_ranking_view crv
+  ON crv.match_id = cjm.id
+
+LEFT JOIN scores s
+  ON s.match_id = cjm.id
+
+GROUP BY
+  cjm.id, cjm.candidate_id, cjm.job_description_id,
+  cjm.rank, cjm.final_score, cjm.tes, cjm.tps, cjm.tss,
+  cjm.fit_tag,
+  c.name, c.email,
+  crv.project_count, crv.total_experience_years,
+  crv.mandatory_skills_matched, crv.good_to_have_skills_matched;

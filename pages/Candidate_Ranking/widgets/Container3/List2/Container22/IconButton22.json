@@ -1,0 +1,45 @@
+{
+  "animateLoading": true,
+  "borderRadius": "1.5rem",
+  "bottomRow": 7,
+  "boxShadow": "none",
+  "buttonColor": "#f3e8ff",
+  "buttonVariant": "PRIMARY",
+  "dynamicBindingPathList": [],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconName": "arrow-right",
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "7lso7u47s7",
+  "leftColumn": 55,
+  "minWidth": 50,
+  "mobileBottomRow": 5,
+  "mobileLeftColumn": 52,
+  "mobileRightColumn": 56,
+  "mobileTopRow": 1,
+  "needsErrorInfo": false,
+  "onClick": "{{ranking_controller.selectCandidate(currentItem)}}",
+  "parentColumnSpace": 4.614631652832031,
+  "parentId": "uuyufdqx9c",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 60,
+  "tooltip": "View",
+  "topRow": 3,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "d2zndtmxqk",
+  "widgetName": "IconButton22"
+}

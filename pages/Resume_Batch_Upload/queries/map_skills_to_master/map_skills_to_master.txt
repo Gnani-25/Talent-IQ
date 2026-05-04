@@ -1,0 +1,6 @@
+UPDATE skills s
+SET master_skill_id = ms.id
+FROM master_skills ms
+WHERE s.skill_name = ms.skill_name
+  AND s.resume_id = {{this.params.resume_id}}::uuid
+  AND s.master_skill_id IS NULL;

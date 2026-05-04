@@ -1,0 +1,17 @@
+INSERT INTO jd_skills (
+  job_description_id,
+  skill_name,
+  master_skill_id,
+  importance
+)
+SELECT
+  {{this.params.jd_id}},
+  s.skill_name,
+  s.master_skill_id,
+  s.importance
+FROM jsonb_to_recordset({{this.params.skills}}::jsonb)
+AS s(
+  skill_name TEXT,
+  master_skill_id UUID,
+  importance TEXT
+);

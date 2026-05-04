@@ -1,0 +1,1 @@
+SELECT id, skill_name FROM master_skills ORDER BY skill_name;

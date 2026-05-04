@@ -1,0 +1,18 @@
+DELETE FROM certifications
+WHERE resume_id = {{this.params.resume_id}}::uuid;
+
+INSERT INTO certifications (
+	resume_id,
+	name,
+	issuer
+)
+SELECT
+	{{this.params.resume_id}},
+	NULLIF(cert->>'name', ''),
+	NULLIF(cert->>'issuer', '')
+FROM jsonb_array_elements(
+	COALESCE(
+		{{this.params.data}}::jsonb,
+		'[]'::jsonb
+	)
+) AS cert;

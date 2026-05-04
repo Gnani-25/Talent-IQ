@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "69f4baa71e540972045f8485_1ad18265-d8da-4e9b-a454-89586ff34b28",
+  "id": "Resume_Batch_Upload_parsing_worker",
+  "unpublishedCollection": {
+    "name": "parsing_worker",
+    "pageId": "Resume_Batch_Upload",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "maxRetries",
+        "value": "1"
+      }
+    ]
+  }
+}

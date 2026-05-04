@@ -1,0 +1,1 @@
+REFRESH MATERIALIZED VIEW CONCURRENTLY candidate_full_profile_mv;

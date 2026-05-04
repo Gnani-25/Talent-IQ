@@ -1,0 +1,277 @@
+CREATE OR REPLACE VIEW candidate_profile_view AS
+
+WITH base AS (
+    SELECT
+        u.id AS user_id,
+
+        r.id AS resume_id,
+        r.resume_name,
+        r.batch_id,
+        r.status,
+
+        b.batch_name,
+
+        c.id AS candidate_id,
+        c.name,
+        c.email,
+        c.contact_number,
+
+        r.created_at AS resume_created_at
+
+    FROM resumes r
+    JOIN candidates c ON c.id = r.candidate_id
+    JOIN users u ON u.id = r.user_id
+    LEFT JOIN batches b ON b.id = r.batch_id
+),
+
+-- 🧑‍💼 EXPERIENCE DETAILS
+experience_details AS (
+    SELECT
+        resume_id,
+        json_agg(
+            json_build_object(
+                'company_name', company_name,
+                'role_title', role_title,
+                'start_date', start_date,
+                'end_date', end_date,
+                'is_current', is_current,
+                'description', description
+            )
+            ORDER BY start_date DESC
+        ) AS experiences
+    FROM experiences
+    GROUP BY resume_id
+),
+
+-- 📊 TOTAL EXPERIENCE YEARS (REUSED LOGIC)
+experience_years AS (
+    WITH intervals AS (
+        SELECT
+            resume_id,
+            start_date::date AS start_date,
+            COALESCE(end_date, CURRENT_DATE)::date AS end_date
+        FROM experiences
+        WHERE start_date IS NOT NULL
+    ),
+    ordered AS (
+        SELECT
+            resume_id,
+            start_date,
+            end_date,
+            MAX(end_date) OVER (
+                PARTITION BY resume_id
+                ORDER BY start_date, end_date
+                ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+            ) AS running_end
+        FROM intervals
+    ),
+    flagged AS (
+        SELECT
+            resume_id,
+            start_date,
+            end_date,
+            running_end,
+            LAG(running_end) OVER (
+                PARTITION BY resume_id
+                ORDER BY start_date, end_date
+            ) AS prev_running_end
+        FROM ordered
+    ),
+    grouped AS (
+        SELECT
+            resume_id,
+            start_date,
+            end_date,
+            SUM(
+                CASE
+                    WHEN prev_running_end IS NULL OR start_date > prev_running_end + 1 THEN 1
+                    ELSE 0
+                END
+            ) OVER (
+                PARTITION BY resume_id
+                ORDER BY start_date, end_date
+            ) AS island_id
+        FROM flagged
+    ),
+    merged AS (
+        SELECT
+            resume_id,
+            island_id,
+            MIN(start_date) AS island_start,
+            MAX(end_date) AS island_end
+        FROM grouped
+        GROUP BY resume_id, island_id
+    )
+    SELECT
+        resume_id,
+        SUM(
+            EXTRACT(EPOCH FROM (island_end::timestamp - island_start::timestamp)) / 31536000
+        ) AS total_experience_years
+    FROM merged
+    GROUP BY resume_id
+),
+
+-- 🚀 PROJECTS
+project_details AS (
+    SELECT
+        resume_id,
+        json_agg(
+            json_build_object(
+                'title', title,
+                'description', description,
+                'technologies', technologies,
+                'github_url', github_url,
+                'is_verified', is_verified,
+                'stars', stars,
+                'forks', forks,
+                'primary_language', primary_language
+            )
+        ) AS projects
+    FROM projects
+    GROUP BY resume_id
+),
+
+project_counts AS (
+    SELECT
+        resume_id,
+        COUNT(*) AS project_count
+    FROM projects
+    GROUP BY resume_id
+),
+
+-- 🛠 SKILLS
+skill_details AS (
+    SELECT
+        resume_id,
+        json_agg(
+            json_build_object(
+                'skill_name', skill_name
+            )
+        ) AS skills
+    FROM (
+        SELECT DISTINCT resume_id, skill_name
+        FROM skills
+    ) s
+    GROUP BY resume_id
+),
+
+skill_counts AS (
+    SELECT
+        resume_id,
+        COUNT(DISTINCT skill_name) AS skills_count
+    FROM skills
+    GROUP BY resume_id
+),
+
+-- 🎓 EDUCATION
+education_details AS (
+    SELECT
+        resume_id,
+        json_agg(
+            json_build_object(
+                'institution_name', institution_name,
+                'degree', degree,
+                'field_of_study', field_of_study,
+                'start_date', start_date,
+                'end_date', end_date,
+                'grade', grade
+            )
+        ) AS educations
+    FROM educations
+    GROUP BY resume_id
+),
+
+-- 📜 CERTIFICATIONS
+certification_details AS (
+    SELECT
+        resume_id,
+        json_agg(
+            json_build_object(
+                'name', name,
+                'issuer', issuer
+            )
+        ) AS certifications
+    FROM certifications
+    GROUP BY resume_id
+),
+
+certification_counts AS (
+    SELECT
+        resume_id,
+        COUNT(*) AS certification_count
+    FROM certifications
+    GROUP BY resume_id
+),
+
+-- 🏆 ACHIEVEMENTS
+achievement_details AS (
+    SELECT
+        resume_id,
+        json_agg(
+            json_build_object(
+                'title', title,
+                'description', description
+            )
+        ) AS achievements
+    FROM achievements
+    GROUP BY resume_id
+),
+
+achievement_counts AS (
+    SELECT
+        resume_id,
+        COUNT(*) AS achievement_count
+    FROM achievements
+    GROUP BY resume_id
+)
+
+SELECT
+    b.user_id,
+
+    b.resume_id,
+    b.resume_name,
+    b.status,
+
+    b.batch_id,
+    b.batch_name,
+
+    b.candidate_id,
+    b.name,
+    b.email,
+    b.contact_number,
+
+    b.resume_created_at,
+
+    -- 📊 COUNTS
+    COALESCE(pc.project_count, 0) AS project_count,
+    COALESCE(sc.skills_count, 0) AS skills_count,
+    COALESCE(cc.certification_count, 0) AS certification_count,
+    COALESCE(ac.achievement_count, 0) AS achievement_count,
+    COALESCE(ey.total_experience_years, 0) AS total_experience_years,
+
+    -- 📦 JSON DATA
+    COALESCE(ed.experiences, '[]'::json) AS experiences,
+    COALESCE(pd.projects, '[]'::json) AS projects,
+    COALESCE(sd.skills, '[]'::json) AS skills,
+    COALESCE(edu.educations, '[]'::json) AS educations,
+    COALESCE(cd.certifications, '[]'::json) AS certifications,
+    COALESCE(ad.achievements, '[]'::json) AS achievements
+
+FROM base b
+
+LEFT JOIN experience_details ed ON ed.resume_id = b.resume_id
+LEFT JOIN experience_years ey ON ey.resume_id = b.resume_id
+
+LEFT JOIN project_details pd ON pd.resume_id = b.resume_id
+LEFT JOIN project_counts pc ON pc.resume_id = b.resume_id
+
+LEFT JOIN skill_details sd ON sd.resume_id = b.resume_id
+LEFT JOIN skill_counts sc ON sc.resume_id = b.resume_id
+
+LEFT JOIN education_details edu ON edu.resume_id = b.resume_id
+
+LEFT JOIN certification_details cd ON cd.resume_id = b.resume_id
+LEFT JOIN certification_counts cc ON cc.resume_id = b.resume_id
+
+LEFT JOIN achievement_details ad ON ad.resume_id = b.resume_id
+LEFT JOIN achievement_counts ac ON ac.resume_id = b.resume_id;

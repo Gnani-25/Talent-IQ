@@ -1,0 +1,7 @@
+UPDATE candidate_job_matches
+SET
+	status = 'completed',
+	worker_id = NULL,
+	locked_at = NULL,
+	computed_at = NOW()
+WHERE id = {{this.params.match_id}}::uuid;

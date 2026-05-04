@@ -1,0 +1,33 @@
+SELECT * FROM (
+  SELECT DISTINCT ON (candidate_id)
+    match_id,
+    candidate_id,
+    resume_id,
+    job_description_id,
+    rank,
+    final_score,
+    tes,
+    tps,
+    tss,
+    fit_tag,
+    name,
+    email,
+    contact_number,
+    project_count,
+    total_experience_years,
+    mandatory_skills_matched,
+    good_to_have_skills_matched
+  FROM candidate_ranking_view
+  WHERE job_description_id = '{{this.params.jd_id}}'::uuid
+    AND total_experience_years >= {{ NumberSlider1.value }}
+  ORDER BY candidate_id, rank ASC NULLS LAST
+) ranked
+ORDER BY
+  {{
+    {
+      'tes': 'tes',
+      'tps': 'tps',
+      'tss': 'tss',
+      'final_score': 'final_score'
+    }[appsmith.store.sortBy] || 'final_score'
+  }} DESC NULLS LAST;

@@ -1,0 +1,1 @@
+select * from candidate_full_profile_mv;

@@ -1,0 +1,11 @@
+SELECT
+	id,
+	resume_id,
+	job_description_id,
+	status,
+	final_score,
+	rank
+FROM candidate_job_matches
+WHERE resume_id = {{this.params.resume_id}}::uuid
+  AND job_description_id = {{this.params.jd_id}}::uuid
+LIMIT 1;

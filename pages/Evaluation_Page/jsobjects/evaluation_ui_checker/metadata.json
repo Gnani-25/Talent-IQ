@@ -1,0 +1,20 @@
+{
+  "gitSyncId": "69f4baa71e540972045f8485_ef61ed4c-05b6-4940-9543-af677e846c49",
+  "id": "Evaluation_Page_evaluation_ui_checker",
+  "unpublishedCollection": {
+    "name": "evaluation_ui_checker",
+    "pageId": "Evaluation_Page",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "intervalId",
+        "value": "null"
+      },
+      {
+        "name": "isRunning",
+        "value": "false"
+      }
+    ]
+  }
+}

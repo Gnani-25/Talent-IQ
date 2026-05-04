@@ -1,0 +1,31 @@
+SELECT 
+	b.id AS batch_id,
+	b.batch_name,
+	b.batch_description,
+	b.total_files,
+	b.parsed_files,
+	b.failed_files,
+	
+	r.id AS resume_id,
+	r.resume_name,
+	r.status,
+	r.candidate_id,
+	r.dedup_locked,
+	r.dedup_locked_at,
+
+	cl.locked_at AS candidate_locked_at,
+	cl.user_id AS locked_by_user,
+	cl.job_description_id AS locked_for_jd,
+
+	(cl.locked_at IS NOT NULL) AS is_locked
+
+FROM batches b
+LEFT JOIN resumes r 
+	ON b.id = r.batch_id
+LEFT JOIN candidate_locks cl
+	ON cl.candidate_id = r.candidate_id
+
+WHERE b.user_id = {{this.params.userId}}::uuid
+AND (r.id IS NULL OR r.status = 'completed')
+
+ORDER BY b.created_at DESC, r.created_at ASC;

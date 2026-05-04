@@ -1,0 +1,7 @@
+UPDATE candidate_job_matches
+SET
+	status = 'failed',
+	last_error = {{this.params.error}},
+	worker_id = NULL,
+	locked_at = NULL
+WHERE id = {{this.params.match_id}}::uuid;

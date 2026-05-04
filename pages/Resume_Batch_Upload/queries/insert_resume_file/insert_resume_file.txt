@@ -1,0 +1,11 @@
+INSERT INTO resume_files (
+	file_name,
+	file_type,
+	file_data
+)
+VALUES (
+	{{this.params.file_name}},
+	{{this.params.file_type}},
+	{{this.params.file_data}}
+)
+RETURNING id;

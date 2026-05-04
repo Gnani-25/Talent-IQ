@@ -1,0 +1,9 @@
+SELECT
+	id,
+	title,
+	description,
+	technologies,
+	github_url
+FROM projects
+WHERE resume_id = {{this.params.resume_id}}::uuid
+ORDER BY created_at ASC;

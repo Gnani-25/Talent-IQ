@@ -1,0 +1,21 @@
+SELECT 
+    jd.id,
+    jd.role_title,
+    jd.role_description,
+    jd.min_experience_years,
+    json_agg(
+        json_build_object(
+            'skill_name', js.skill_name,
+            'importance', js.importance,
+            'weight', js.weight
+        )
+    ) FILTER (WHERE js.id IS NOT NULL) AS skills
+
+FROM job_descriptions jd
+LEFT JOIN jd_skills js 
+    ON jd.id = js.job_description_id
+
+WHERE jd.user_id = {{appsmith.store.userId}}
+
+GROUP BY jd.id
+ORDER BY jd.created_at DESC;

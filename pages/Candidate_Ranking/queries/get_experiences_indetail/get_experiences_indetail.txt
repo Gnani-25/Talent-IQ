@@ -1,0 +1,17 @@
+SELECT DISTINCT ON (e.id)
+  e.id,
+  e.company_name,
+  e.role_title,
+  e.start_date,
+  e.end_date,
+  e.is_current,
+  e.description,
+  sc.score,
+  sc.comments,
+  sc.created_at
+FROM experiences e
+LEFT JOIN scores sc
+  ON sc.type_id = e.id
+  AND sc.type = 'experience'
+WHERE e.resume_id = {{appsmith.store.selectedResume}}
+ORDER BY e.id, sc.created_at DESC, e.start_date DESC NULLS LAST;

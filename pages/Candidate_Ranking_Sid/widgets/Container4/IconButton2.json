@@ -1,0 +1,43 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 8,
+  "boxShadow": "none",
+  "buttonColor": "#71717a",
+  "buttonVariant": "TERTIARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconName": "envelope",
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "3olrmaup6u",
+  "leftColumn": 0,
+  "minWidth": 50,
+  "mobileBottomRow": 8,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 4,
+  "mobileTopRow": 4,
+  "needsErrorInfo": false,
+  "onClick": "{{copyToClipboard(Text4.text).then(() => {\n  showAlert('Email Copied!', 'info');\n});}}",
+  "parentColumnSpace": 8.65625,
+  "parentId": "v0xybfjfuh",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 4,
+  "tooltip": "Click to Copy!",
+  "topRow": 4,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "jufrvcxwe8",
+  "widgetName": "IconButton2"
+}

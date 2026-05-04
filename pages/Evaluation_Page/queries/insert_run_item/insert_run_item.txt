@@ -1,0 +1,19 @@
+WITH inserted AS (
+	INSERT INTO evaluation_run_items (
+		run_id,
+		cjm_id
+	)
+	VALUES (
+		{{this.params.run_id}}::uuid,
+		{{this.params.cjm_id}}::uuid
+	)
+	ON CONFLICT (run_id, cjm_id) DO NOTHING
+	RETURNING *
+),
+updated AS (
+	UPDATE evaluation_runs
+	SET total_tasks = total_tasks + (SELECT COUNT(*) FROM inserted)
+	WHERE id = {{this.params.run_id}}::uuid
+	RETURNING id
+)
+SELECT * FROM inserted;

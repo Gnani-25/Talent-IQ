@@ -1,0 +1,17 @@
+SELECT
+	s.id AS skill_id,
+	s.skill_name,
+	s.master_skill_id,
+	jd.id AS jd_skill_id,
+	jd.skill_name AS jd_skill_name,
+	jd.master_skill_id AS jd_master_skill_id,
+	jd.importance
+FROM skills s
+JOIN jd_skills jd
+	ON jd.job_description_id = {{this.params.job_description_id}}::uuid
+ AND (
+		(s.master_skill_id IS NOT NULL AND s.master_skill_id = jd.master_skill_id)
+		OR LOWER(s.skill_name) = LOWER(jd.skill_name)
+	)
+WHERE s.resume_id = {{this.params.resume_id}}::uuid
+ORDER BY s.skill_name ASC, jd.skill_name ASC;

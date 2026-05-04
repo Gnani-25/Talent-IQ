@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "69e7838a1e540972045f08f2_1e121672-4737-41c0-b4fd-6af06457c284",
+  "id": "Job_Descriptions_createJD",
+  "unpublishedCollection": {
+    "name": "createJD",
+    "pageId": "Job_Descriptions",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "allowedFileTypes": [],
+  "animateLoading": true,
+  "borderRadius": "1.5rem",
+  "bottomRow": 12,
+  "boxShadow": "none",
+  "buttonColor": "#f3e8ff",
+  "dynamicBindingPathList": [],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onFilesSelected"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onFilesSelected"
+    }
+  ],
+  "dynamicTyping": true,
+  "fileDataType": "Base64",
+  "files": [],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "282mprpaz5",
+  "label": "Drag & drop ZIP files, or click to browse",
+  "leftColumn": 17,
+  "maxFileSize": "50",
+  "maxNumFiles": "100",
+  "minWidth": 120,
+  "mobileBottomRow": 6,
+  "mobileLeftColumn": 23,
+  "mobileRightColumn": 39,
+  "mobileTopRow": 2,
+  "needsErrorInfo": false,
+  "onFilesSelected": "",
+  "originalBottomRow": 22,
+  "originalTopRow": 18,
+  "parentColumnSpace": 8.0205078125,
+  "parentId": "zwdctlwsyc",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 46,
+  "selectedFiles": [],
+  "topRow": 8,
+  "type": "FILE_PICKER_WIDGET_V2",
+  "version": 1,
+  "widgetId": "5obdqxbn18",
+  "widgetName": "FilePicker"
+}

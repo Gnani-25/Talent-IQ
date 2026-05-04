@@ -1,0 +1,4 @@
+SELECT id, name, email, role
+FROM users
+WHERE email = {{this.params.email}}
+AND password = crypt({{this.params.password}}, password);

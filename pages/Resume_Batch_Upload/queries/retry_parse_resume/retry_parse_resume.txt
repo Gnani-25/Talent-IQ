@@ -1,0 +1,9 @@
+UPDATE resumes
+SET
+	status = 'pending',
+	retry_count = COALESCE(retry_count, 0) + 1,
+	last_error = {{this.params.error}},
+	worker_id = NULL,
+	locked_at = NULL,
+	updated_at = NOW()
+WHERE id = {{this.params.resume_id}}::uuid;

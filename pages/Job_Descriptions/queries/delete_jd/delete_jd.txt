@@ -1,0 +1,2 @@
+DELETE FROM job_descriptions
+WHERE id = {{this.params.jd_id}}::uuid;

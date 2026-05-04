@@ -1,0 +1,10 @@
+SELECT
+  cl.id,
+  cl.candidate_id,
+  cl.job_description_id,
+  cl.user_id,
+  cl.locked_at,
+  u.name AS locked_by_name
+FROM candidate_locks cl
+JOIN users u ON u.id = cl.user_id
+WHERE cl.candidate_id::TEXT = '{{appsmith.store.selectedCandidate.candidate_id}}';

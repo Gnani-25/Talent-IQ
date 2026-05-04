@@ -1,0 +1,36 @@
+DELETE FROM experiences
+WHERE resume_id = {{this.params.resume_id}}::uuid;
+
+INSERT INTO experiences (
+	resume_id,
+	company_name,
+	role_title,
+	start_date,
+	end_date,
+	is_current,
+	description
+)
+SELECT
+	{{this.params.resume_id}},
+	exp->>'company_name',
+	exp->>'role_title',
+	CASE
+		WHEN exp->>'start_date' IN ('', 'null') THEN NULL
+		ELSE (exp->>'start_date')::date
+	END,
+	CASE
+		WHEN exp->>'end_date' IN ('', 'null') THEN NULL
+		ELSE (exp->>'end_date')::date
+	END,
+	CASE
+		WHEN exp->>'is_current' IN ('true', 't', '1') THEN TRUE
+		WHEN exp->>'is_current' IN ('false', 'f', '0') THEN FALSE
+		ELSE FALSE
+	END,
+	exp->>'description'
+FROM jsonb_array_elements(
+	COALESCE(
+		{{this.params.data}}::jsonb,
+		'[]'::jsonb
+	)
+) AS exp;

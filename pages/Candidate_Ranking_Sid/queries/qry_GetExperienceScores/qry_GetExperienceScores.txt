@@ -1,0 +1,14 @@
+SELECT
+  e.company_name,
+  e.role_title,
+  e.description,
+  TO_CHAR(e.start_date, 'Mon YYYY')            AS start_formatted,
+  TO_CHAR(e.end_date,   'Mon YYYY')            AS end_formatted,
+  e.is_current,
+  ROUND(sc.score::numeric, 1)                  AS score,
+  sc.comments
+FROM scores sc
+JOIN experiences e ON e.id = sc.type_id
+WHERE sc.match_id::TEXT = '{{appsmith.store.selectedCandidate.match_id}}'
+  AND sc.type = 'experience'
+ORDER BY e.start_date DESC;

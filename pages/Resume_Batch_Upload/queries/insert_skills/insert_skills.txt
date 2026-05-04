@@ -1,0 +1,17 @@
+DELETE FROM skills
+WHERE resume_id = {{this.params.resume_id}}::uuid;
+
+INSERT INTO skills (
+	resume_id,
+	skill_name
+)
+SELECT
+	{{this.params.resume_id}},
+	skill
+FROM jsonb_array_elements_text(
+	COALESCE(
+		{{this.params.data}}::jsonb,
+		'[]'::jsonb
+	)
+) AS skill
+ON CONFLICT (resume_id, skill_name) DO NOTHING;

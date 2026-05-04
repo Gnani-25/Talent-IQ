@@ -1,0 +1,39 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "buttonColor": "#d8b4fe",
+  "buttonVariant": "PRIMARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "iconName": "people",
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "ws680di9mu",
+  "leftColumn": 9,
+  "minWidth": 50,
+  "mobileBottomRow": 39,
+  "mobileLeftColumn": 34,
+  "mobileRightColumn": 38,
+  "mobileTopRow": 35,
+  "needsErrorInfo": false,
+  "originalBottomRow": 21,
+  "originalTopRow": 17,
+  "parentColumnSpace": 19.8125,
+  "parentId": "p1jh0iw90c",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 13,
+  "topRow": 1,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "2vwbum0gcv",
+  "widgetName": "IconButton1"
+}

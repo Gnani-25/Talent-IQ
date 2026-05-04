@@ -1,0 +1,36 @@
+{
+  "gitSyncId": "69f4baa71e540972045f8485_7cdb108c-e441-4cb4-a199-2239d3f6edd6",
+  "id": "Evaluation_Page_evaluation_scheduler",
+  "unpublishedCollection": {
+    "name": "evaluation_scheduler",
+    "pageId": "Evaluation_Page",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "intervalId",
+        "value": "null"
+      },
+      {
+        "name": "isRunning",
+        "value": "false"
+      },
+      {
+        "name": "activeRunId",
+        "value": "null"
+      },
+      {
+        "name": "jobDescriptionId",
+        "value": "null"
+      },
+      {
+        "name": "jobObj",
+        "value": "null"
+      },
+      {
+        "name": "workerBusy",
+        "value": "{\n  1: false,\n  2: false,\n  3: false,\n  4: false,\n  5: false,\n  6: false\n}"
+      }
+    ]
+  }
+}

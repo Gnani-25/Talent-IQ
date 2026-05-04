@@ -1,0 +1,19 @@
+UPDATE resumes
+SET
+	status = 'parsing',
+	worker_id = {{this.params.workerId}},
+	locked_at = NOW(),
+	updated_at = NOW()
+WHERE id = (
+	SELECT id
+	FROM resumes
+	WHERE status = 'pending'
+	  AND locked_at IS NULL
+	  AND worker_id IS NULL
+	  AND COALESCE(retry_count, 0) < 1
+	  AND batch_id = {{this.params.batch_id}}::uuid
+	ORDER BY retry_count ASC, created_at ASC
+	LIMIT 1
+	FOR UPDATE SKIP LOCKED
+)
+RETURNING *;

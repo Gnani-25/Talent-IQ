@@ -1,0 +1,45 @@
+{
+  "animateLoading": true,
+  "borderOpacity": 100,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderWidth": 1,
+  "bottomRow": 46,
+  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "srcDoc"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "flexVerticalAlignment": "start",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "ieh0dx20od",
+  "leftColumn": 2,
+  "mobileBottomRow": 85,
+  "mobileLeftColumn": 1,
+  "mobileRightColumn": 25,
+  "mobileTopRow": 53,
+  "needsErrorInfo": false,
+  "originalBottomRow": 51,
+  "originalTopRow": 33,
+  "parentColumnSpace": 9.216796875,
+  "parentId": "d3rukzhmag",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 60,
+  "source": "",
+  "srcDoc": "<div style=\"display:flex; flex-direction:column; gap:14px; font-family:system-ui;\">\n\n  <!-- Mandatory Skills -->\n  <div>\n    <div style=\"color:#7e22ce; font-weight:600; margin-bottom:6px;\">\n      Mandatory Skills:\n    </div>\n\n    <div style=\"display:flex; flex-wrap:wrap; gap:8px; max-height:90px; overflow-y:auto;\">\n      {{\n        (appsmith.store.SelectedJdSkills?.mandatory || [])\n          .map(skill => `\n            <span style=\"\n              background:#FFEBEE;\n              color:#C62828;\n              padding:6px 10px;\n              border-radius:16px;\n              font-size:12px;\n              max-width:140px;\n              overflow:hidden;\n              text-overflow:ellipsis;\n            \">\n              ${skill}\n            </span>\n          `).join(\"\")\n      }}\n    </div>\n  </div>\n\n  <!-- Good to Have Skills -->\n  <div>\n    <div style=\"color:#7e22ce; font-weight:600; margin-bottom:6px;\">\n      Good to Have Skills:\n    </div>\n\n    <div style=\"display:flex; flex-wrap:wrap; gap:8px; max-height:90px; overflow-y:auto;\">\n      {{\n        (appsmith.store.SelectedJdSkills?.good_to_have || [])\n          .map(skill => `\n            <span style=\"\n              background:#E8F5E9;\n              color:#2E7D32;\n              padding:6px 10px;\n              border-radius:16px;\n              font-size:12px;\n              max-width:140px;\n              overflow:hidden;\n              text-overflow:ellipsis;\n            \">\n              ${skill}\n            </span>\n          `).join(\"\")\n      }}\n    </div>\n  </div>\n\n</div>",
+  "topRow": 28,
+  "type": "IFRAME_WIDGET",
+  "version": 1,
+  "widgetId": "xg82ynm4pf",
+  "widgetName": "Iframe1Copy"
+}

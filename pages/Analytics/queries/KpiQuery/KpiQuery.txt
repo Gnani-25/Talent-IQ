@@ -1,0 +1,1 @@
+SELECT COUNT(*) AS total_candidates, ROUND(AVG(tss)*100,1) AS avg_skill_score, ROUND(AVG(tes)*100,1) AS avg_experience_score, ROUND(AVG(tps)*100,1) AS avg_project_score, ROUND(AVG(final_score)*100,1) AS avg_final_score FROM candidate_ranking_view WHERE job_description_id = {{Select1.selectedOptionValue}};

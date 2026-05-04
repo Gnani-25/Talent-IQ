@@ -1,0 +1,54 @@
+{
+  "accentColor": "#a855f7",
+  "animateLoading": true,
+  "bottomRow": 24,
+  "defaultValue": "0",
+  "dynamicBindingPathList": [],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onChange"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onChange"
+    }
+  ],
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "3a4nfru4qw",
+  "labelAlignment": "left",
+  "labelPosition": "Top",
+  "labelStyle": "BOLD",
+  "labelText": "Min. Years of Experience",
+  "labelTextSize": "0.875rem",
+  "labelWidth": 8,
+  "leftColumn": 0,
+  "marks": "[\n  {\n    \"value\": 0,\n    \"label\": \"0\"\n  },\n  {\n    \"value\": 5,\n    \"label\": \"5\"\n  },\n  {\n    \"value\": 10,\n    \"label\": \"10\"\n  },\n\t{\n\t\t\"value\": 15,\n\t\t\"label\": \"15\"\n\t},\n\t{\n\t\t\"value\": 20,\n\t\t\"label\": \"20\"\n\t}\n]",
+  "max": "20",
+  "min": "0",
+  "mobileBottomRow": 13,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 34,
+  "mobileTopRow": 5,
+  "needsErrorInfo": false,
+  "onChange": "{{ ranking_controller.loadRanking() }}",
+  "parentColumnSpace": 5.13232421875,
+  "parentId": "9e075r17r0",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 58,
+  "shouldScroll": false,
+  "shouldTruncate": false,
+  "showMarksLabel": true,
+  "sliderSize": "m",
+  "step": "1",
+  "tooltipAlwaysOn": true,
+  "topRow": 17,
+  "type": "NUMBER_SLIDER_WIDGET",
+  "version": 1,
+  "widgetId": "x1osggls1u",
+  "widgetName": "NumberSlider1"
+}

@@ -1,0 +1,10 @@
+INSERT INTO candidate_locks (candidate_id, job_description_id, user_id)
+VALUES (
+  '{{appsmith.store.selectedCandidate.candidate_id}}',
+  '{{ddl_JDSelect.selectedOptionValue}}',
+  '{{appsmith.store.userId}}'
+)
+ON CONFLICT (candidate_id) DO UPDATE SET
+  job_description_id = EXCLUDED.job_description_id,
+  user_id            = EXCLUDED.user_id,
+  locked_at          = now();

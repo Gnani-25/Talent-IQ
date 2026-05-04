@@ -1,0 +1,6 @@
+DELETE FROM candidate_locks cl
+USING resumes r
+WHERE cl.candidate_id = r.candidate_id
+  AND r.id = 'RESUME_UUID'::uuid
+  AND cl.job_description_id = 'JOB_UUID'::uuid
+  AND cl.user_id = 'USER_UUID'::uuid;

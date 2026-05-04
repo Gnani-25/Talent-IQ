@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "69e7838a1e540972045f08f2_1914a80e-b085-4ccb-9b7b-2085c9c89dbf",
+  "id": "Candidate_Ranking_ranking_controller",
+  "unpublishedCollection": {
+    "name": "ranking_controller",
+    "pageId": "Candidate_Ranking",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "animateLoading": true,
+  "borderRadius": "1.5rem",
+  "bottomRow": 104,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    }
+  ],
+  "dynamicPropertyPathList": [],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "arrow-top-right",
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "xmhcdrweg8",
+  "leftColumn": 43,
+  "minWidth": 120,
+  "mobileBottomRow": 102,
+  "mobileLeftColumn": 23,
+  "mobileRightColumn": 39,
+  "mobileTopRow": 98,
+  "needsErrorInfo": false,
+  "onClick": "{{navigateTo('Processing_Page Copy', {}, 'SAME_WINDOW');}}",
+  "parentColumnSpace": 8.9365234375,
+  "parentId": "56qvrs9ofk",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "text": "Upload Resumes",
+  "topRow": 100,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "4tzi6qojy8",
+  "widgetName": "Button4"
+}

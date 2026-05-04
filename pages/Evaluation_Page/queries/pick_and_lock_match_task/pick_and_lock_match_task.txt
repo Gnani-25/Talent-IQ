@@ -1,0 +1,19 @@
+UPDATE candidate_job_matches
+SET
+	status = 'evaluating',
+	worker_id = {{this.params.workerId}},
+	locked_at = NOW()
+WHERE id = (
+	SELECT cjm.id
+	FROM candidate_job_matches cjm
+	JOIN evaluation_run_items eri ON eri.cjm_id = cjm.id
+	WHERE cjm.status = 'pending'
+	  AND cjm.locked_at IS NULL
+	  AND cjm.worker_id IS NULL
+	  AND COALESCE(cjm.retry_count, 0) < 1
+	  AND eri.run_id = {{this.params.run_id}}::uuid
+	ORDER BY cjm.retry_count ASC, eri.created_at ASC
+	LIMIT 1
+	FOR UPDATE SKIP LOCKED
+)
+RETURNING *;

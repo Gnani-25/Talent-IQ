@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "69f4baa71e540972045f8485_6f624fb3-eed8-43e1-bc1f-6eb9fb26d62a",
+  "id": "Resume_Batch_Upload_parsing_entry_flow",
+  "unpublishedCollection": {
+    "name": "parsing_entry_flow",
+    "pageId": "Resume_Batch_Upload",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

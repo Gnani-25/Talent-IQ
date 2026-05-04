@@ -1,0 +1,45 @@
+{
+  "animateLoading": true,
+  "borderOpacity": 100,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderWidth": 1,
+  "bottomRow": 103,
+  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "srcDoc"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "flexVerticalAlignment": "start",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "r4dwjfrt1r",
+  "leftColumn": 14,
+  "mobileBottomRow": 151,
+  "mobileLeftColumn": 14,
+  "mobileRightColumn": 33,
+  "mobileTopRow": 119,
+  "needsErrorInfo": false,
+  "originalBottomRow": 103,
+  "originalTopRow": 91,
+  "parentColumnSpace": 17.9375,
+  "parentId": "0",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 64,
+  "source": "",
+  "srcDoc": "{{`\n<div style=\"\n  display:flex;\n  gap:14px;\n  width:100%;\n  margin-top:18px;\n  font-family:system-ui, -apple-system, sans-serif;\n\">\n\n  <!-- Parsed -->\n  <div style=\"\n    flex:1;\n    display:flex;\n    align-items:center;\n    justify-content:space-between;\n    padding:16px;\n    border-radius:16px;\n    background:#ffffff;\n    border:1px solid #ede9fe;\n    box-shadow:0 10px 24px rgba(124,58,237,0.08);\n  \">\n    <div style=\"display:flex; align-items:center; gap:12px;\">\n      <div style=\"\n        width:40px; height:40px;\n        border-radius:12px;\n        background:#ede9fe;\n        display:flex; align-items:center; justify-content:center;\n        font-size:18px;\n      \">✨</div>\n      <div>\n        <div style=\"font-size:13px; color:#4c1d95; font-weight:700;\">Parsed</div>\n        <div style=\"font-size:11px; color:#7c3aed;\">Successfully parsed</div>\n      </div>\n    </div>\n    <div style=\"font-size:22px; font-weight:800; color:#5b21b6;\">\n      ${appsmith.store.parsingProgress?.parsed_files || 0}\n    </div>\n  </div>\n\n  <!-- Failed -->\n  <div style=\"\n    flex:1;\n    display:flex;\n    align-items:center;\n    justify-content:space-between;\n    padding:16px;\n    border-radius:16px;\n    background:#ffffff;\n    border:1px solid #f5d0fe;\n    box-shadow:0 10px 24px rgba(217,70,239,0.08);\n  \">\n    <div style=\"display:flex; align-items:center; gap:12px;\">\n      <div style=\"\n        width:40px; height:40px;\n        border-radius:12px;\n        background:#fae8ff;\n        display:flex; align-items:center; justify-content:center;\n        font-size:18px;\n      \">⚠️</div>\n      <div>\n        <div style=\"font-size:13px; color:#86198f; font-weight:700;\">Failed</div>\n        <div style=\"font-size:11px; color:#c026d3;\">Needs review</div>\n      </div>\n    </div>\n    <div style=\"font-size:22px; font-weight:800; color:#a21caf;\">\n      ${appsmith.store.parsingProgress?.failed_files || 0}\n    </div>\n  </div>\n\n  <!-- Total -->\n  <div style=\"\n    flex:1;\n    display:flex;\n    align-items:center;\n    justify-content:space-between;\n    padding:16px;\n    border-radius:16px;\n    background:#ffffff;\n    border:1px solid #ddd6fe;\n    box-shadow:0 10px 24px rgba(139,92,246,0.08);\n  \">\n    <div style=\"display:flex; align-items:center; gap:12px;\">\n      <div style=\"\n        width:40px; height:40px;\n        border-radius:12px;\n        background:#f3e8ff;\n        display:flex; align-items:center; justify-content:center;\n        font-size:18px;\n      \">📁</div>\n      <div>\n        <div style=\"font-size:13px; color:#581c87; font-weight:700;\">Total</div>\n        <div style=\"font-size:11px; color:#8b5cf6;\">Files uploaded</div>\n      </div>\n    </div>\n    <div style=\"font-size:22px; font-weight:800; color:#6d28d9;\">\n      ${appsmith.store.parsingProgress?.total_files || 0}\n    </div>\n  </div>\n\n</div>\n`}}",
+  "topRow": 91,
+  "type": "IFRAME_WIDGET",
+  "version": 1,
+  "widgetId": "h1wowmjapu",
+  "widgetName": "Iframe1"
+}

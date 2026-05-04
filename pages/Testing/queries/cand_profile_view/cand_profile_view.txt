@@ -1,0 +1,3 @@
+-- DROP VIEW IF EXISTS candidate_profile_view;
+
+select * from candidate_profile_view where user_id='{{appsmith.store.userId}}';

@@ -1,0 +1,5 @@
+UPDATE batches
+SET
+	failed_files = failed_files + 1,
+	updated_at = NOW()
+WHERE id = {{this.params.batch_id}}::uuid;

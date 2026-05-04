@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "69e7838a1e540972045f08f2_dcdde02c-4c58-4964-bed5-3d49aa33f5fe",
+  "id": "SignUp_Page_auth_service_signup",
+  "unpublishedCollection": {
+    "name": "auth_service_signup",
+    "pageId": "SignUp_Page",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

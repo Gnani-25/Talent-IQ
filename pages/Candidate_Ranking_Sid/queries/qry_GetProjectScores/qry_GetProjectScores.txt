@@ -1,0 +1,13 @@
+SELECT
+  p.title,
+  p.description,
+  p.github_url,
+  p.technologies,
+  p.is_verified,
+  ROUND(sc.score::numeric, 1) AS score,
+  sc.comments
+FROM scores sc
+JOIN projects p ON p.id = sc.type_id
+WHERE sc.match_id::TEXT = '{{appsmith.store.selectedCandidate.match_id}}'
+  AND sc.type = 'project'
+ORDER BY sc.score DESC;

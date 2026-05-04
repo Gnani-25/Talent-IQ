@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "69f4baa71e540972045f8485_c61dac95-4d63-4fe4-ba84-020c3fddd018",
+  "id": "Login_Page_authServiceLogin",
+  "unpublishedCollection": {
+    "name": "authServiceLogin",
+    "pageId": "Login_Page",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

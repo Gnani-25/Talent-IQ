@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "69f4baa71e540972045f8485_2d5b24e0-025e-4fc2-aefd-752317648045",
+  "id": "DashBoard_user_profile",
+  "unpublishedCollection": {
+    "name": "user_profile",
+    "pageId": "DashBoard",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

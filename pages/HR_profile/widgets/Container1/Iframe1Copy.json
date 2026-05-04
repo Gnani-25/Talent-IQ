@@ -1,0 +1,44 @@
+{
+  "animateLoading": true,
+  "borderColor": "#ffffff",
+  "borderOpacity": 100,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderWidth": 1,
+  "bottomRow": 22,
+  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "srcDoc"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "flexVerticalAlignment": "start",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "o0jf199puh",
+  "leftColumn": 2,
+  "mobileBottomRow": 36,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 14,
+  "mobileTopRow": 4,
+  "needsErrorInfo": false,
+  "parentColumnSpace": 13.140625,
+  "parentId": "t64btxgtt4",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 15,
+  "source": "",
+  "srcDoc": "<div style=\"\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  width:120px;\n  height:120px;\n  border-radius:50%;\n  background:#7e22ce;\n  color:#ffffff;\n  font-weight:700;\n  font-size:18px;\n  font-family:system-ui, -apple-system, sans-serif;\n  cursor:pointer;\n  box-shadow:0 6px 16px rgba(126,34,206,0.3);\n  transition:all 0.25s ease;\n\"\nonmouseover=\"this.style.transform='scale(1.08)'\"\nonmouseout=\"this.style.transform='scale(1)'\"\n>\n  {{user_profile.getProfile().name\n  ?.split(\" \")\n  .map(n => n[0])\n  .join(\"\")\n  .toUpperCase()\n}}\n</div>",
+  "topRow": 3,
+  "type": "IFRAME_WIDGET",
+  "version": 1,
+  "widgetId": "4c7qsv44j8",
+  "widgetName": "Iframe1Copy"
+}

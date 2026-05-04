@@ -1,0 +1,17 @@
+SELECT
+  crv.name,
+  crv.email,
+  crv.rank,
+  ROUND(crv.final_score::numeric, 2) AS final_score,
+  ROUND(crv.total_experience_years::numeric, 2) AS total_experience_years,
+  crv.fit_tag,
+  crv.mandatory_skills_matched,
+  crv.good_to_have_skills_matched,
+  crv.project_count,
+  crv.job_description_id,
+  crv.tes,
+  crv.tps,
+  crv.tss
+FROM candidate_ranking_view crv
+ORDER BY crv.final_score DESC
+LIMIT 50;

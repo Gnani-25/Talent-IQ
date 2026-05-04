@@ -1,0 +1,6 @@
+SELECT
+	total_tasks,
+	completed_tasks,
+	failed_tasks
+FROM evaluation_runs
+WHERE id = {{this.params.run_id}}::uuid;

@@ -1,0 +1,13 @@
+SELECT
+	cjm.id,
+	cjm.resume_id,
+	r.resume_name,
+	cjm.status,
+	cjm.retry_count,
+	cjm.last_error,
+	cjm.computed_at
+FROM evaluation_run_items eri
+JOIN candidate_job_matches cjm ON cjm.id = eri.cjm_id
+JOIN resumes r ON r.id = cjm.resume_id
+WHERE eri.run_id = {{this.params.run_id}}::uuid
+ORDER BY eri.created_at ASC;

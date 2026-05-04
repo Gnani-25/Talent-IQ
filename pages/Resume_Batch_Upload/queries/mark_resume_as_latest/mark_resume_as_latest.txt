@@ -1,0 +1,6 @@
+UPDATE resumes
+SET
+	dedup_locked = FALSE,
+	dedup_locked_at = NULL,
+	updated_at = NOW()
+WHERE id = {{this.params.resume_id}}::uuid;
